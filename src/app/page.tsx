@@ -7,7 +7,6 @@ import SkillsSection from "../components/SkillsSection";
 import ProjectsSection from "../components/ProjectsSection";
 import ContactSection from "../components/ContactSection";
 import Footer from "../components/Footer";
-
 import useScrollY from "../hooks/useScrollY";
 import useMouse from "../hooks/useMouse";
 

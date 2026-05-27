@@ -1,6 +1,6 @@
 "use client";
-
 import { useState } from "react";
+
 import NAV_LINKS from "../data/navLinks";
 
 export default function Navbar({ scrollY }) {

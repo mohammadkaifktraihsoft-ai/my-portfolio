@@ -1,12 +1,7 @@
-import { FaReact } from "react-icons/fa";
+import { FaReact, FaDocker, FaGitAlt, FaCogs, FaPython } from "react-icons/fa";
 import { IoLogoJavascript } from "react-icons/io";
-import { SiTypescript } from "react-icons/si";
-import { SiDjango } from "react-icons/si";
+import { SiTypescript, SiDjango } from "react-icons/si";
 import { DiPostgresql } from "react-icons/di";
-import { FaDocker } from "react-icons/fa";
-import { FaGitAlt } from "react-icons/fa";
-import { FaCogs } from "react-icons/fa";
-import { FaPython } from "react-icons/fa";
 const SKILLS = [
   {
     name: "React",
