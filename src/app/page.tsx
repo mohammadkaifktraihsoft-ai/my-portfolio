@@ -18,7 +18,7 @@ export default function HomePage() {
   return (
     <main className="app-shell">
       <Navbar scrollY={scrollY} />
-      <HeroSection mouse={mouse} />
+      <HeroSection mouse={mouse} scrollY={scrollY} />
       <div className="page-content">
         <AboutSection />
         <SkillsSection />

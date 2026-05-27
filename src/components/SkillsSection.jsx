@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+
 import SKILLS from "../data/skills";
 import SkillBar from "./SkillBar";
 import useInView from "../hooks/useInView";
