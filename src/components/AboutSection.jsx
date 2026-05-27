@@ -1,12 +1,9 @@
 "use client";
-
-import { useRef } from "react";
-import useInView from "../hooks/useInView";
-import { FaReact } from "react-icons/fa";
-import { FaPython } from "react-icons/fa";
+import { useRef, useEffect, useState } from "react";
+import { FaReact, FaPython, FaFigma } from "react-icons/fa";
 import { CgPerformance } from "react-icons/cg";
-import { FaFigma } from "react-icons/fa";
-import { useEffect, useState } from "react";
+
+import useInView from "../hooks/useInView";
 
 function CountUp({ end, suffix = "" }) {
   const [count, setCount] = useState(0);

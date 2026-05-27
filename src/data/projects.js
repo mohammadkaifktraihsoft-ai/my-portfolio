@@ -1,7 +1,5 @@
-import { MdBackupTable } from "react-icons/md";
-import { FaUsers } from "react-icons/fa";
-import { MdLocalShipping } from "react-icons/md";
-import { FaShopify } from "react-icons/fa";
+import { MdBackupTable, MdLocalShipping } from "react-icons/md";
+import { FaUsers, FaShopify } from "react-icons/fa";
 
 
 

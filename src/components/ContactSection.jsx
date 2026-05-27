@@ -4,10 +4,9 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { FaEarthAmericas } from "react-icons/fa6";
-import { CiMail } from "react-icons/ci";
-import { CiLocationOn } from "react-icons/ci";
+import { CiMail, CiLocationOn } from "react-icons/ci";
 import { GiSkills } from "react-icons/gi";
+
 import TextField from "./form/TextField";
 import TextArea from "./form/TextArea";
 import Button from "./ui/Button";
@@ -72,7 +71,7 @@ export default function ContactSection() {
       } else {
         setStatus("error");
       }
-    } catch (err) {
+    } catch {
       setStatus("error");
     }
   };

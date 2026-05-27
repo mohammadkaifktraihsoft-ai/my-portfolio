@@ -1,6 +1,5 @@
 "use client";
-import { FaPython } from "react-icons/fa";
-import { FaReact } from "react-icons/fa";
+import { FaPython, FaReact } from "react-icons/fa";
 export default function HeroSection({ mouse, scrollY }) {
   const tx = mouse.x * 20;
   const ty = mouse.y * 20;
