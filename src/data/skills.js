@@ -1,71 +1,75 @@
+import { FaReact, FaDocker, FaGitAlt, FaCogs, FaPython } from "react-icons/fa";
+import { IoLogoJavascript } from "react-icons/io";
+import { SiTypescript, SiDjango } from "react-icons/si";
+import { DiPostgresql } from "react-icons/di";
 const SKILLS = [
   {
     name: "React",
     level: 92,
-    icon: "⚛️",
+    icon: <FaReact />,
     color: "#61DAFB",
   },
 
   {
     name: "Next.js",
     level: 90,
-    icon: "▲",
+    icon: <FaReact />,
     color: "#FFFFFF",
   },
 
   {
     name: "JavaScript",
     level: 90,
-    icon: "⚡",
+    icon: <IoLogoJavascript />,
     color: "#F7DF1E",
   },
 
   {
     name: "TypeScript",
     level: 86,
-    icon: "🔷",
+    icon: <SiTypescript />,
     color: "#3178C6",
   },
 
   {
     name: "Python",
     level: 88,
-    icon: "🐍",
+    icon: <FaPython />,
     color: "#FFD43B",
   },
 
   {
     name: "Django",
     level: 85,
-    icon: "🎸",
+    icon: <SiDjango />,
     color: "#44B78B",
   },
 
   {
     name: "PostgreSQL",
     level: 80,
-    icon: "🗄️",
+    icon: <DiPostgresql />,
     color: "#336791",
   },
 
   {
     name: "Docker",
     level: 75,
-    icon: "🐳",
+    icon: <FaDocker />,
     color: "#2496ED",
   },
 
   {
     name: "REST API",
     level: 87,
-    icon: "🔗",
+    icon: <FaCogs />,
     color: "#FF6B6B",
   },
 
   {
     name: "Git",
     level: 85,
-    icon: "🌿",
+    icon: <FaGitAlt />,
     color: "#F05032",
   },
 ];

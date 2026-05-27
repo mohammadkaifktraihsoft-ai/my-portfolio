@@ -78,7 +78,7 @@ export default function SkillBar({ skill, inView, i }) {
               linear-gradient(
                 90deg,
                 ${skill.color},
-                #ffffff,
+                #ffffff00,
                 ${skill.color}
               )
             `,

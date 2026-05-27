@@ -15,3 +15,5 @@ pnpm-debug.log*
 coverage/
 .devcontainer/.pnpm
 .vercel/output/
+.env.local
+.gitignore

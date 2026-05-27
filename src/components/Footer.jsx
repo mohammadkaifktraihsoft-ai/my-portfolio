@@ -60,15 +60,15 @@ export default function Footer() {
         {/* SOCIAL */}
 
         <div className="footer-socials">
-          <a href="#">
+          <a href="https://github.com/mohammed-kaif" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
 
-          <a href="#">
+          <a href="https://www.linkedin.com/in/mohammed-kaif" target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
 
-          <a href="#">
+          <a href="https://twitter.com/mohammedkaif" target="_blank" rel="noopener noreferrer">
             Twitter
           </a>
         </div>

@@ -1,17 +1,19 @@
 'use client';
 
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+
 import TextField from '@/components/form/TextField';
 import TextArea from '@/components/form/TextArea';
 import Button from '@/components/ui/Button';
 import Alert from '@/components/feedback/Alert';
-import { useState } from 'react';
 
 const ContactSchema = z.object({
   name: z.string().min(2, 'Name is too short'),
   email: z.string().email('Invalid email'),
+  mobile: z.string().min(10, 'Mobile number must be at least 10 digits').max(15),
   message: z.string().min(10, 'Message must be at least 10 characters')
 });
 
@@ -23,17 +25,24 @@ export default function ContactPage() {
 
   const form = useForm<ContactValues>({
     resolver: zodResolver(ContactSchema),
-    defaultValues: { name: '', email: '', message: '' }
+    defaultValues: { name: '', email: '', mobile: '', message: '' }
   });
 
   async function onSubmit(values: ContactValues) {
     setStatus('idle');
     setErrorMessage(null);
     try {
-      const res = await fetch('/api/contact', {
+      const apiBase = process.env.NEXT_PUBLIC_RAISUITE_API_BASE;
+      const tenantId = process.env.NEXT_PUBLIC_TENANT_ID;
+      
+      const res = await fetch(`${apiBase}/v1/crm/enquiries/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values)
+        body: JSON.stringify({
+          ...values,
+          phone: null,
+          tenant: tenantId
+        })
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -73,6 +82,13 @@ export default function ContactPage() {
           type="email"
           {...form.register('email')}
           error={form.formState.errors.email?.message}
+        />
+        <TextField
+          label="Mobile"
+          type="tel"
+          placeholder="10-15 digits"
+          {...form.register('mobile')}
+          error={form.formState.errors.mobile?.message}
         />
         <TextArea
           label="Message"
