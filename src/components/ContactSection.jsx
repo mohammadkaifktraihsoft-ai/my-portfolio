@@ -4,16 +4,33 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-
+import { FaEarthAmericas } from "react-icons/fa6";
+import { CiMail } from "react-icons/ci";
+import { CiLocationOn } from "react-icons/ci";
+import { GiSkills } from "react-icons/gi";
 import TextField from "./form/TextField";
 import TextArea from "./form/TextArea";
 import Button from "./ui/Button";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Enter your name"),
+
   email: z.string().email("Enter a valid email"),
-  message: z.string().min(10, "Write a longer message"),
+
+  mobile: z
+    .string()
+    .min(10, "Enter valid mobile number"),
+
+  message: z
+    .string()
+    .min(10, "Write a longer message"),
 });
+
+const API_BASE =
+  process.env.NEXT_PUBLIC_RAISUITE_API_BASE;
+
+const TENANT_ID =
+  process.env.NEXT_PUBLIC_TENANT_ID;
 
 export default function ContactSection() {
   const [status, setStatus] = useState(null);
@@ -30,19 +47,32 @@ export default function ContactSection() {
   const onSubmit = async (data) => {
     setStatus(null);
 
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
+    try {
+      const res = await fetch(
+        `${API_BASE}/v1/crm/enquiries/`,
+        {
+          method: "POST",
 
-    if (res.ok) {
-      setStatus("success");
+          headers: {
+            "Content-Type": "application/json",
+          },
 
-      reset();
-    } else {
+          body: JSON.stringify({
+            ...data,
+            phone: null,
+            tenant: Number(TENANT_ID),
+          }),
+        }
+      );
+
+      if (res.ok) {
+        setStatus("success");
+
+        reset();
+      } else {
+        setStatus("error");
+      }
+    } catch (err) {
       setStatus("error");
     }
   };
@@ -107,6 +137,13 @@ export default function ContactSection() {
               />
             </div>
 
+            <TextField
+              label="Mobile"
+              type="tel"
+              {...register("mobile")}
+              error={errors.mobile?.message?.toString()}
+            />
+
             <TextArea
               label="Message"
               rows={7}
@@ -146,7 +183,7 @@ export default function ContactSection() {
           <div className="contact-info">
             <div className="info-card">
               <div className="info-icon">
-                📧
+                <CiMail />
               </div>
 
               <div>
@@ -160,7 +197,7 @@ export default function ContactSection() {
 
             <div className="info-card">
               <div className="info-icon">
-                🌍
+                <CiLocationOn />
               </div>
 
               <div>
@@ -174,7 +211,7 @@ export default function ContactSection() {
 
             <div className="info-card">
               <div className="info-icon">
-                ⚡
+                <GiSkills />
               </div>
 
               <div>
@@ -186,8 +223,6 @@ export default function ContactSection() {
                 </span>
               </div>
             </div>
-
-            {/* FLOATING CARD */}
 
             <div className="contact-floating-card">
               <div className="pulse-ring"></div>

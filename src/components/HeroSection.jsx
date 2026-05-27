@@ -1,5 +1,6 @@
 "use client";
-
+import { FaPython } from "react-icons/fa";
+import { FaReact } from "react-icons/fa";
 export default function HeroSection({ mouse, scrollY }) {
   const tx = mouse.x * 20;
   const ty = mouse.y * 20;
@@ -114,11 +115,11 @@ export default function HeroSection({ mouse, scrollY }) {
       {/* FLOATING ELEMENTS */}
 
       <div className="floating-card floating1">
-        ⚛️ React Developer
+        <FaReact /> React Developer
       </div>
 
       <div className="floating-card floating2">
-        🐍 Python Backend
+        <FaPython /> Python Backend
       </div>
 
       {/* SCROLL INDICATOR */}

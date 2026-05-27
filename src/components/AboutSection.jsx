@@ -2,7 +2,44 @@
 
 import { useRef } from "react";
 import useInView from "../hooks/useInView";
+import { FaReact } from "react-icons/fa";
+import { FaPython } from "react-icons/fa";
+import { CgPerformance } from "react-icons/cg";
+import { FaFigma } from "react-icons/fa";
+import { useEffect, useState } from "react";
 
+function CountUp({ end, suffix = "" }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let start = 0;
+
+    const duration = 1800;
+
+    const increment = end / (duration / 16);
+
+    const timer = setInterval(() => {
+      start += increment;
+
+      if (start >= end) {
+        setCount(end);
+
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(start));
+      }
+    }, 16);
+
+    return () => clearInterval(timer);
+  }, [end]);
+
+  return (
+    <>
+      {count}
+      {suffix}
+    </>
+  );
+}
 export default function AboutSection() {
   const ref = useRef();
   const inView = useInView(ref);
@@ -54,18 +91,33 @@ export default function AboutSection() {
 
           <div className="about-stats">
             <div className="stat-card">
-              <h3>20+</h3>
-              <span>Projects</span>
+              <h3>
+                <CountUp end={20} suffix="+" />
+              </h3>
+
+              <span>
+                Projects
+              </span>
             </div>
 
             <div className="stat-card">
-              <h3>3+</h3>
-              <span>Years Experience</span>
+              <h3>
+                <CountUp end={3} suffix="+" />
+              </h3>
+
+              <span>
+                Years Experience
+              </span>
             </div>
 
             <div className="stat-card">
-              <h3>10+</h3>
-              <span>Clients</span>
+              <h3>
+                <CountUp end={10} suffix="+" />
+              </h3>
+
+              <span>
+                Clients
+              </span>
             </div>
           </div>
         </div>
@@ -74,7 +126,9 @@ export default function AboutSection() {
 
         <div className="about-right">
           <div className="glass-card">
-            <div className="card-icon">⚛️</div>
+            <div className="card-icon">
+              <FaReact />
+            </div>
 
             <h3>Full-stack delivery</h3>
 
@@ -85,7 +139,9 @@ export default function AboutSection() {
           </div>
 
           <div className="glass-card">
-            <div className="card-icon">✨</div>
+            <div className="card-icon">
+              <FaFigma />
+            </div>
 
             <h3>Motion-driven UI</h3>
 
@@ -96,7 +152,9 @@ export default function AboutSection() {
           </div>
 
           <div className="glass-card">
-            <div className="card-icon">🚀</div>
+            <div className="card-icon">
+              <CgPerformance />
+            </div>
 
             <h3>Performance focused</h3>
 
@@ -107,7 +165,9 @@ export default function AboutSection() {
           </div>
 
           <div className="glass-card">
-            <div className="card-icon">🔒</div>
+            <div className="card-icon">
+              <FaPython />
+            </div>
 
             <h3>Backend systems</h3>
 
